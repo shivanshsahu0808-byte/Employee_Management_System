@@ -1,0 +1,29 @@
+package employee.management.system;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+
+public class conn {
+
+
+    Connection connection;
+    Statement statement;
+
+    public conn(){
+        try{
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/employeemanagement","root","j6kc46s@hu");
+            statement = connection.createStatement();
+
+        } catch (Exception e){
+            e.printStackTrace();
+
+        }
+    }
+}
+
+
+//“This class is responsible for establishing a connection between the Java application and MySQL database using JDBC.
+// It loads the driver, creates a connection using DriverManager,
+// and initializes a Statement object to execute SQL queries.”
